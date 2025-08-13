@@ -5,7 +5,6 @@ const { generate } = require("../utils/jwt");
 module.exports = {
   async register(req, res) {
     const { firstName, lastName, gender, birthday, email, password } = req.body;
-    console.log(firstName, lastName, gender, birthday, email, password);
 
 
     const row = await User.findOne({

@@ -3,15 +3,16 @@ const Cart = require("../models/Cart");
 
 module.exports = {
   async checkout(req, res) {
-    const { name, phone, address, paymentMethod } = req.body;
-
-
-    const cart = await Cart.find({ userId: req.user._id })
-      .populate('productId');
-
-
-    res.send({
-      cart
+    const { fullname, phone, address, email } = req.body;
+    console.log(fullname, phone, address, email);
+    const order = await Order.create({
+      user: req.user._id,
+      name: fullname,
+      phone,
+      address,
+      email,
     });
+
+    res.status(200).json({ message: "Create order success",  order});
   }
 }

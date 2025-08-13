@@ -8,7 +8,7 @@ const orderSchema = new Schema({
   address: String,
   paymentMethod: String,
   total: Number,
-  products: [{ type: Schema.Types.ObjectId, ref: "OrderProduct" }],
+  products: [{ type: Schema.Types.ObjectId, ref: "Product" }],
   createdAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now },
 });
